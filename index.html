@@ -1,0 +1,3190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="siteTitleTag">PAUD Ceria Bangsa - Tempat Belajar, Bermain & Tumbuh Ceria</title>
+  <meta name="description" id="siteMetaDesc" content="Pendidikan Anak Usia Dini (PAUD) Modern, Berkarakter, Cerdas, dan Ceria.">
+  <meta name="author" content="PAUD Admin">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Poppins & Fredoka -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================
+       1. VARS & BASE STYLES
+       ========================================== */
+    :root {
+      --bg-body: #fbfdff;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f0f9ff;
+      --text-main: #2d3748;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      
+      /* Warna Pastel Ceria Karakter PAUD */
+      --primary: #0284c7;           /* Sky Blue Ceria */
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      
+      --secondary: #16a34a;         /* Hijau Segar */
+      --secondary-light: #dcfce7;
+      
+      --accent-yellow: #eab308;     /* Kuning Cerah */
+      --accent-yellow-light: #fef9c3;
+      
+      --accent-orange: #f97316;     /* Oranye Hangat */
+      --accent-orange-light: #ffedd5;
+      
+      --accent-pink: #ec4899;       /* Pink Manis */
+      --accent-pink-light: #fce7f3;
+
+      --accent-purple: #8b5cf6;     /* Ungu Soft */
+
+      --card-shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #0c1527;
+      --bg-surface: #1e293b;
+      --bg-subtle: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --primary-light: rgba(2, 132, 199, 0.25);
+      --secondary-light: rgba(22, 163, 74, 0.25);
+      --accent-yellow-light: rgba(234, 179, 8, 0.25);
+      --accent-orange-light: rgba(249, 115, 22, 0.25);
+      --accent-pink-light: rgba(236, 72, 153, 0.25);
+      --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Fredoka', cursive, sans-serif;
+      letter-spacing: 0.2px;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.65;
+      transition: background-color 0.3s, color 0.3s;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .section-padding {
+      padding: clamp(35px, 6vw, 75px) 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: clamp(25px, 5vw, 45px);
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+      color: var(--primary);
+      position: relative;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .section-title h2::after {
+      content: '';
+      display: block;
+      width: 70%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent-yellow), var(--accent-orange), var(--accent-pink));
+      margin: 8px auto 0;
+      border-radius: 10px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: clamp(0.92rem, 1.5vw, 1.1rem);
+      max-width: 70ch;
+      margin: 0 auto;
+    }
+
+    /* Page Header / Breadcrumb */
+    .page-banner {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-pink-light) 50%, var(--accent-yellow-light) 100%);
+      padding: clamp(30px, 5vw, 55px) 20px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 35px;
+      text-align: center;
+      box-shadow: inset 0 -4px 0 rgba(255,255,255,0.6);
+      border: 2px dashed rgba(2, 132, 199, 0.2);
+    }
+
+    .page-banner h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .breadcrumb a {
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: clamp(0.88rem, 1.3vw, 1rem);
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+      min-height: 46px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8 0%, var(--primary) 100%);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #4ade80 0%, var(--secondary) 100%);
+      color: #fff;
+    }
+
+    .btn-orange {
+      background: linear-gradient(135deg, #fb923c 0%, var(--accent-orange) 100%);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    /* Status Badges untuk PPDB */
+    .status-badge-open {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-badge-closed {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ==========================================
+       2. TOP BAR & RUNNING TEXT
+       ========================================== */
+    .top-bar {
+      background: linear-gradient(90deg, #0284c7 0%, #0369a1 100%);
+      color: #fff;
+      font-size: 0.88rem;
+      padding: 8px 0;
+    }
+
+    .top-bar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .running-text-wrapper {
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      white-space: nowrap;
+      flex-grow: 1;
+      background: rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 4px 14px;
+      min-width: 200px;
+    }
+
+    .running-text-badge {
+      background: var(--accent-yellow);
+      color: #713f12;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 14px;
+      font-size: 0.78rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    marquee {
+      font-weight: 500;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    .theme-toggle, .admin-btn {
+      cursor: pointer;
+      background: rgba(255,255,255,0.22);
+      border: none;
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+    }
+
+    .theme-toggle:hover, .admin-btn:hover {
+      background: rgba(255,255,255,0.38);
+    }
+
+    /* ==========================================
+       3. DESKTOP TAB NAVBAR (Sampel Gambar 437337.jpg)
+       ========================================== */
+    .header {
+      background-color: var(--bg-surface);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(2, 132, 199, 0.12);
+      transition: var(--transition);
+    }
+
+    .navbar-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .brand img {
+      width: clamp(40px, 4.5vw, 50px);
+      height: clamp(40px, 4.5vw, 50px);
+      object-fit: contain;
+      border-radius: 50%;
+      border: 3px solid var(--accent-yellow);
+      background: #fff;
+    }
+
+    /* Bilah Tab Bar Desktop Glossy */
+    .nav-bar-container {
+      width: 100%;
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 60%, #0369a1 100%);
+      border-top: 3px solid var(--accent-yellow);
+      border-bottom: 3px solid var(--accent-orange);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .nav-link {
+      flex: 1;
+      text-align: center;
+      font-weight: 600;
+      color: #ffffff;
+      padding: 13px 18px;
+      font-size: clamp(0.9rem, 1.1vw, 1.02rem);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      border-right: 1px solid rgba(255, 255, 255, 0.3);
+      border-left: 1px solid rgba(0, 0, 0, 0.15);
+      position: relative;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .nav-link:first-child {
+      border-left: none;
+    }
+
+    .nav-link:last-child {
+      border-right: none;
+    }
+
+    .nav-link:hover {
+      background: linear-gradient(180deg, #7dd3fc 0%, #0284c7 100%);
+      color: #ffffff;
+    }
+
+    .nav-link.active {
+      background: linear-gradient(180deg, #f97316 0%, #ea580c 100%);
+      box-shadow: inset 0 3px 6px rgba(0,0,0,0.3);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .mobile-toggle {
+      display: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: var(--primary);
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      font-weight: 600;
+    }
+
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 998;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+    }
+
+    .nav-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    /* ==========================================
+       4. HERO & HOME PREVIEWS
+       ========================================== */
+    .hero {
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #fce7f3 100%);
+      padding: clamp(45px, 7vw, 80px) 0;
+      border-bottom-left-radius: clamp(30px, 6vw, 60px);
+      border-bottom-right-radius: clamp(30px, 6vw, 60px);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px dashed var(--primary-light);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(30px, 5vw, 60px);
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      margin-bottom: 15px;
+      border: 1px solid var(--primary-light);
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      color: #0369a1;
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+
+    .hero-text p {
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      color: #475569;
+      margin-bottom: 30px;
+      max-width: 65ch;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .hero-img img {
+      width: 100%;
+      max-width: 520px;
+      border-radius: clamp(20px, 4vw, 36px);
+      box-shadow: 0 15px 35px rgba(2, 132, 199, 0.15);
+      border: 8px solid #ffffff;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-top: -40px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .feature-card {
+      background: var(--bg-surface);
+      padding: clamp(22px, 3vw, 28px);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--card-shadow);
+      text-align: center;
+      transition: var(--transition);
+      border: 2px solid var(--bg-subtle);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+    }
+
+    .feature-card:nth-child(1)::before { background: var(--primary); }
+    .feature-card:nth-child(2)::before { background: var(--secondary); }
+    .feature-card:nth-child(3)::before { background: var(--accent-yellow); }
+    .feature-card:nth-child(4)::before { background: var(--accent-pink); }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    .feature-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      font-size: 1.7rem;
+    }
+
+    .icon-1 { background: var(--primary-light); color: var(--primary); }
+    .icon-2 { background: var(--secondary-light); color: var(--secondary); }
+    .icon-3 { background: var(--accent-yellow-light); color: #a16207; }
+    .icon-4 { background: var(--accent-pink-light); color: var(--accent-pink); }
+
+    .feature-card h3 {
+      font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: clamp(0.85rem, 1.1vw, 0.92rem);
+      color: var(--text-muted);
+    }
+
+    .cta-banner {
+      background: linear-gradient(135deg, #16a34a 0%, #0284c7 100%);
+      color: #fff;
+      padding: clamp(35px, 5vw, 55px) 30px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      margin: 40px 0;
+      box-shadow: 0 15px 35px rgba(22, 163, 74, 0.2);
+      border: 3px dashed rgba(255, 255, 255, 0.4);
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.4rem);
+      margin-bottom: 10px;
+    }
+
+    .cta-banner p {
+      max-width: 65ch;
+      margin: 0 auto 25px;
+      opacity: 0.95;
+      font-size: clamp(0.92rem, 1.3vw, 1.08rem);
+    }
+
+    /* ==========================================
+       5. CONTENT CARDS & GRIDS
+       ========================================== */
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 360px) 1fr;
+      gap: clamp(25px, 5vw, 50px);
+      align-items: center;
+    }
+
+    .welcome-img img {
+      width: 100%;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--card-shadow);
+      border: 5px solid var(--accent-yellow-light);
+    }
+
+    .welcome-content h3 {
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .principal-title {
+      color: var(--accent-orange);
+      font-weight: 600;
+      margin-bottom: 14px;
+      font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+    }
+
+    .vm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .vm-card {
+      background: var(--bg-surface);
+      padding: clamp(22px, 3vw, 30px);
+      border-radius: var(--radius-md);
+      border-left: 6px solid var(--primary);
+      box-shadow: var(--card-shadow);
+    }
+
+    .news-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 40px;
+      border-radius: 25px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      outline: none;
+      font-size: 0.92rem;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .news-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+    }
+
+    .news-img {
+      height: 190px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .news-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .news-meta {
+      font-size: 0.82rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .news-title {
+      font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+      margin-bottom: 10px;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .news-excerpt {
+      font-size: clamp(0.88rem, 1.1vw, 0.95rem);
+      color: var(--text-muted);
+      margin-bottom: 15px;
+      flex-grow: 1;
+      max-width: 60ch;
+    }
+
+    .alumni-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .alumni-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 25px 20px;
+      box-shadow: var(--card-shadow);
+      border: 2px solid var(--bg-subtle);
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .alumni-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary-light);
+    }
+
+    .alumni-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--accent-yellow-light);
+      color: #a16207;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .alumni-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 10px auto 15px;
+      border: 4px solid var(--primary-light);
+    }
+
+    .alumni-name {
+      font-size: 1.15rem;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .alumni-school {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .alumni-quote {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-style: italic;
+      background: var(--bg-subtle);
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    .gallery-filter {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 22px;
+      border-radius: 25px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      font-size: clamp(0.85rem, 1.1vw, 0.92rem);
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      height: 210px;
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+      border: 3px solid #ffffff;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 132, 199, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.6rem;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .teacher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 25px;
+    }
+
+    .teacher-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      text-align: center;
+      padding: 25px 18px;
+      box-shadow: var(--card-shadow);
+      border: 2px solid var(--bg-subtle);
+      transition: var(--transition);
+    }
+
+    .teacher-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--primary-light);
+    }
+
+    .teacher-avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 14px;
+      border: 4px solid var(--accent-yellow-light);
+    }
+
+    .teacher-name {
+      font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .teacher-role {
+      font-size: clamp(0.82rem, 1.1vw, 0.9rem);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .ppdb-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: clamp(25px, 4vw, 45px);
+      box-shadow: var(--card-shadow);
+      border: 2px solid var(--primary-light);
+    }
+
+    .ppdb-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(25px, 5vw, 50px);
+    }
+
+    .step-item {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 18px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      background: var(--secondary);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-main);
+      outline: none;
+      font-size: 0.92rem;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .faq-accordion {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      border: 2px solid var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .faq-header {
+      padding: 18px 22px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+    }
+
+    .faq-body {
+      padding: 0 22px 18px;
+      display: none;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border-color);
+      padding-top: 14px;
+      font-size: clamp(0.88rem, 1.1vw, 0.95rem);
+      max-width: 75ch;
+    }
+
+    .faq-item.open .faq-body {
+      display: block;
+    }
+
+    /* ==========================================
+       6. FOOTER & FLOATING BTNS
+       ========================================== */
+    .footer {
+      background: var(--bg-surface);
+      border-top: 2px solid var(--border-color);
+      padding-top: clamp(40px, 6vw, 60px);
+      padding-bottom: 25px;
+      margin-top: 60px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1.1fr 1.1fr 1.5fr;
+      gap: 35px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: var(--text-muted);
+      margin-top: 14px;
+      font-size: 0.9rem;
+      max-width: 40ch;
+    }
+
+    .footer-title {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      transition: var(--transition);
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+      padding-left: 6px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .floating-wa {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25d366;
+      color: #fff;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      box-shadow: 0 6px 15px rgba(37,211,102,0.4);
+      z-index: 997;
+      transition: var(--transition);
+    }
+
+    .floating-wa:hover {
+      transform: scale(1.1);
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 88px;
+      right: 25px;
+      background: var(--primary);
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 997;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ==========================================
+       7. MODALS & CMS ADMIN PANEL RESPONSIVE
+       ========================================== */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      padding: 20px;
+    }
+
+    .modal.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: var(--bg-surface);
+      width: 100%;
+      max-width: 920px;
+      max-height: 88vh;
+      border-radius: var(--radius-lg);
+      overflow-y: auto;
+      padding: clamp(22px, 4vw, 35px);
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 20px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .admin-tab-btn {
+      padding: 8px 16px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px;
+      white-space: nowrap;
+      font-size: 0.88rem;
+    }
+
+    .admin-tab-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+    }
+
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 550px;
+    }
+
+    .admin-table th, .admin-table td {
+      padding: 12px;
+      border: 1px solid var(--border-color);
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    .admin-table th {
+      background: var(--bg-subtle);
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 12px;
+    }
+
+    /* ==========================================
+       8. RESPONSIVE BREAKPOINTS
+       ========================================== */
+    @media (max-width: 1100px) {
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-grid, .welcome-grid, .ppdb-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-img {
+        order: -1;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .nav-bar-container {
+        background: transparent;
+        box-shadow: none;
+        border: none;
+      }
+
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 290px;
+        height: 100vh;
+        background: var(--bg-surface);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 85px 20px 30px;
+        transition: var(--transition);
+        box-shadow: -5px 0 25px rgba(0,0,0,0.2);
+        z-index: 999;
+        gap: 6px;
+      }
+
+      .nav-menu.active {
+        right: 0;
+      }
+
+      .nav-link {
+        width: 100%;
+        padding: 12px 18px;
+        font-size: 1.02rem;
+        color: var(--text-main);
+        text-align: left;
+        border: none;
+        border-radius: 10px;
+        text-shadow: none;
+        justify-content: flex-start;
+      }
+
+      .nav-link:hover, .nav-link.active {
+        background: var(--primary-light);
+        color: var(--primary);
+        box-shadow: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .top-bar-content {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .top-actions {
+        margin-left: 0;
+        justify-content: space-between;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      .gallery-grid, .teacher-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 420px) {
+      .gallery-grid, .teacher-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+       TOP BAR & RUNNING TEXT (BADGE KUNING DINAMIS)
+       ========================================== -->
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <div class="running-text-wrapper">
+        <span class="running-text-badge" id="runningBadgeSpan">
+          <i class="fas fa-star" id="runningBadgeIcon"></i> <span id="runningBadgeText">PAUD CERIA</span>
+        </span>
+        <marquee id="runningTextDisplay" behavior="scroll" direction="left">
+          Selamat Datang di Website Resmi PAUD Ceria Bangsa - Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran Ini Telah Dibuka! Segera Daftar!
+        </marquee>
+      </div>
+      <div class="top-actions">
+        <span id="digitalClock" style="font-weight: 600;"><i class="far fa-clock"></i> 00:00</span>
+        <button class="theme-toggle" id="themeToggleBtn" title="Ganti Mode Tampilan">
+          <i class="fas fa-moon"></i> <span id="themeText">Dark</span>
+        </button>
+        <button class="admin-btn" id="openAdminLoginBtn">
+          <i class="fas fa-user-lock"></i> Admin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY UNTUK MOBILE DRAWER MENU -->
+  <div class="nav-overlay" id="navOverlay" onclick="toggleMobileNav(false)"></div>
+
+  <!-- ==========================================
+       HEADER & TAB NAVIGATION (GAMBAR 437337.jpg)
+       ========================================== -->
+  <header class="header">
+    <div class="container navbar-header-top">
+      <div class="brand" onclick="navigateTo('home')">
+        <img id="siteLogoImg" src="https://picsum.photos/seed/paudlogo/100/100" alt="Logo PAUD">
+        <span id="siteNameBrand">PAUD Ceria Bangsa</span>
+      </div>
+
+      <div class="mobile-toggle" id="mobileNavToggle" onclick="toggleMobileNav(true)">
+        <i class="fas fa-bars"></i> Menu
+      </div>
+    </div>
+
+    <!-- BILAH TAB BAR GLOSSY CERIA KHAS PAUD -->
+    <div class="nav-bar-container">
+      <div class="container">
+        <nav class="nav-menu" id="navMenu">
+          <a class="nav-link active" onclick="navigateTo('home')"><i class="fas fa-home"></i> Home</a>
+          <a class="nav-link" onclick="navigateTo('profil')"><i class="fas fa-school"></i> Profil</a>
+          <a class="nav-link" onclick="navigateTo('guru')"><i class="fas fa-chalkboard-teacher"></i> Guru</a>
+          <a class="nav-link" onclick="navigateTo('ppdb')"><i class="fas fa-child"></i> Siswa (PPDB)</a>
+          <a class="nav-link" onclick="navigateTo('alumni')"><i class="fas fa-user-graduate"></i> Alumni</a>
+          <a class="nav-link" onclick="navigateTo('galeri')"><i class="fas fa-images"></i> Fitur</a>
+          <a class="nav-link" onclick="navigateTo('faq')"><i class="fas fa-envelope"></i> Email / Kontak</a>
+          <div id="dynamicNavLinks" style="display:flex; flex-direction:inherit; width:100%;"></div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       PAGES CONTAINER
+       ========================================== -->
+  <main id="mainContent">
+
+    <!-- ==================== 1. PAGE: BERANDA ==================== -->
+    <div id="view-home" class="page-view active">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-text">
+            <div class="hero-badge"><i class="fas fa-heart" style="color: var(--accent-pink);"></i> Sekolah Ramah Anak & Berkarakter</div>
+            <h1 id="heroTitle">Membentuk Generasi Cerdas, Ceria & Berkarakter Akhlak Mulia</h1>
+            <p id="heroSubtitle">Selamat datang di PAUD Ceria Bangsa. Tempat di mana anak-anak tumbuh, bermain, dan belajar dengan rasa gembira, aman, dan penuh kasih sayang.</p>
+            <div class="hero-buttons">
+              <button class="btn btn-orange" onclick="navigateTo('ppdb')"><i class="fas fa-user-plus"></i> Daftar PPDB Online</button>
+              <button class="btn btn-outline" onclick="navigateTo('profil')"><i class="fas fa-search"></i> Pelajari Profil</button>
+            </div>
+          </div>
+          <div class="hero-img">
+            <img id="heroBannerImg" src="https://picsum.photos/seed/kidslearning/600/400" alt="Kegiatan Belajar PAUD">
+          </div>
+        </div>
+      </section>
+
+      <section class="container" style="margin-top: 20px;">
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon icon-1"><i class="fas fa-smile-beam"></i></div>
+            <h3>Belajar Sambil Bermain</h3>
+            <p>Metode interaktif berbasis kebahagiaan dan eksplorasi minat anak.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon icon-2"><i class="fas fa-shapes"></i></div>
+            <h3>Guru Berpengalaman</h3>
+            <p>Tenaga pendidik tersertifikasi, ramah, sabar, dan penuh kasih.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon icon-3"><i class="fas fa-puzzle-piece"></i></div>
+            <h3>Fasilitas Lengkap</h3>
+            <p>Ruang kelas ber-AC, taman bermain indoor/outdoor, dan wahana edukasi.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon icon-4"><i class="fas fa-heart"></i></div>
+            <h3>Pendidikan Karakter</h3>
+            <p>Penerapan nilai agama, kemandirian, sosialisasi, dan sopan santun.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-padding container">
+        <div class="welcome-grid">
+          <div class="welcome-img">
+            <img id="homePrincipalImg" src="https://picsum.photos/seed/principal/400/450" alt="Foto Kepala Sekolah">
+          </div>
+          <div class="welcome-content">
+            <span style="color: var(--primary); font-weight: 600; font-size:0.9rem; letter-spacing:1px;">SAMBUTAN KEPALA PAUD</span>
+            <h3 id="homePrincipalName" style="margin-top: 4px;">Bunda Hj. Siti Rahmah, S.Pd.</h3>
+            <p id="homePrincipalSpeech" style="color: var(--text-muted); margin: 12px 0;">
+              "Assalamu'alaikum Warahmatullahi Wabarakatuh. Selamat datang di PAUD Ceria Bangsa. Kami berkomitmen untuk mendampingi setiap langkah tumbuh kembang anak usia dini secara optimal melalui kasih sayang dan pembelajaran interaktif..."
+            </p>
+            <button class="btn btn-primary" onclick="navigateTo('profil')"><i class="fas fa-arrow-right"></i> Baca Selengkapnya</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-padding" style="background-color: var(--bg-subtle);">
+        <div class="container">
+          <div class="section-title">
+            <h2>Berita & Kegiatan Terkini</h2>
+            <p>Momen terbaru anak-anak di PAUD Ceria Bangsa</p>
+          </div>
+
+          <div class="news-grid" id="homeNewsPreview"></div>
+
+          <div style="text-align: center; margin-top: 35px;">
+            <button class="btn btn-outline" onclick="navigateTo('berita')"><i class="fas fa-newspaper"></i> Lihat Semua Berita</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="container">
+        <div class="cta-banner">
+          <h2>Pendaftaran Murid Baru Telah Dibuka!</h2>
+          <p>Mari bergabung menjadi bagian dari keluarga besar PAUD Ceria Bangsa. Kuota terbatas!</p>
+          <button class="btn btn-orange" onclick="navigateTo('ppdb')"><i class="fas fa-file-signature"></i> Daftar PPDB Sekarang</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 2. PAGE: PROFIL SEKOLAH ==================== -->
+    <div id="view-profil" class="page-view container section-padding">
+      <div class="page-banner">
+        <h1>Profil Sekolah</h1>
+        <div class="breadcrumb"><a onclick="navigateTo('home')">Home</a> / <span>Profil</span></div>
+      </div>
+
+      <div class="welcome-grid" style="margin-bottom: 40px;">
+        <div class="welcome-img">
+          <img id="profilPrincipalImg" src="https://picsum.photos/seed/principal/400/450" alt="Foto Kepala Sekolah">
+        </div>
+        <div class="welcome-content">
+          <h3>Sambutan Kepala Sekolah</h3>
+          <p class="principal-title" id="profilPrincipalName">Bunda Hj. Siti Rahmah, S.Pd.</p>
+          <div id="profilPrincipalSpeech" style="color: var(--text-muted); line-height: 1.8;"></div>
+        </div>
+      </div>
+
+      <div class="vm-grid">
+        <div class="vm-card">
+          <h4 style="color: var(--primary); font-size: 1.3rem; margin-bottom: 10px;"><i class="fas fa-eye"></i> Visi Kami</h4>
+          <p id="visionText" style="color: var(--text-muted);">Menjadi lembaga Pendidikan Anak Usia Dini terdepan dalam membentuk anak yang cerdas, mandiri, kreatif, dan berakhlak mulia.</p>
+        </div>
+        <div class="vm-card" style="border-left-color: var(--secondary);">
+          <h4 style="color: var(--secondary); font-size: 1.3rem; margin-bottom: 10px;"><i class="fas fa-bullseye"></i> Misi Kami</h4>
+          <div id="missionText" style="color: var(--text-muted);">
+            1. Menyelenggarakan pembelajaran berbasis bermain yang menyenangkan.<br>
+            2. Menanamkan nilai-nilai moral dan agama sejak dini.<br>
+            3. Memfasilitasi sarana tumbuh kembang anak secara fisik dan mental.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 3. PAGE: BERITA & ARTIKEL ==================== -->
+    <div id="view-berita" class="page-view container section-padding">
+      <div class="page-banner">
+        <h1>Berita & Informasi</h1>
+        <div class="breadcrumb"><a onclick="navigateTo('home')">Home</a> / <span>Berita</span></div>
+      </div>
+
+      <div class="news-controls">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="newsSearchInput" placeholder="Cari berita..." onkeyup="filterNews()">
+        </div>
+        <div style="font-size: 0.9rem; color: var(--text-muted);">
+          Arsip Informasi Sekolah
+        </div>
+      </div>
+
+      <div class="news-grid" id="newsGridDisplay"></div>
+    </div>
+
+    <!-- ==================== 4. PAGE: GALERI (FITUR) ==================== -->
+    <div id="view-galeri" class="page-view container section-padding">
+      <div class="page-banner">
+        <h1>Galeri Foto & Fitur Sekolah</h1>
+        <div class="breadcrumb"><a onclick="navigateTo('home')">Home</a> / <span>Fitur</span></div>
+      </div>
+
+      <div class="gallery-filter">
+        <button class="filter-btn active" onclick="filterGallery('all', this)">Semua</button>
+        <button class="filter-btn" onclick="filterGallery('kegiatan', this)">Kegiatan</button>
+        <button class="filter-btn" onclick="filterGallery('fasilitas', this)">Fasilitas</button>
+        <button class="filter-btn" onclick="filterGallery('prestasi', this)">Prestasi</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGridDisplay"></div>
+    </div>
+
+    <!-- ==================== 5. PAGE: GURU & STAF ==================== -->
+    <div id="view-guru" class="page-view container section-padding">
+      <div class="page-banner">
+        <h1>Bunda Guru & Staf Pendidik</h1>
+        <div class="breadcrumb"><a onclick="navigateTo('home')">Home</a> / <span>Guru</span></div>
+      </div>
+
+      <div class="teacher-grid" id="teachersGridDisplay"></div>
+    </div>
+
+    <!-- ==================== 6. PAGE: PPDB ONLINE ==================== -->
+    <div id="view-ppdb" class="page-view container section-padding">
+      <div class="page-banner">
+        <h1>Pendaftaran PPDB Online (Data Siswa)</h1>
+        <div class="breadcrumb"><a onclick="navigateTo('home')">Home</a> / <span>Siswa</span></div>
+      </div>
+
+      <div class="ppdb-card">
+        <!-- STATUS & HEADLINE PPDB DINAMIS -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; padding-bottom: 15px; border-bottom: 2px dashed var(--border-color);">
+          <div>
+            <span id="ppdbStatusBadge" class="status-badge-open"><i class="fas fa-check-circle"></i> Status PPDB: DIBUKA</span>
+          </div>
+          <a id="ppdbBrosurLink" href="#" target="_blank" class="btn btn-outline" style="font-size: 0.85rem; padding: 8px 18px;">
+            <i class="fas fa-file-pdf"></i> Download Brosur PPDB
+          </a>
+        </div>
+
+        <div id="ppdbNoticeBox" style="background: var(--bg-subtle); padding: 14px 18px; border-radius: 12px; margin-bottom: 25px; border-left: 5px solid var(--primary); font-weight: 500; font-size: 0.95rem; color: var(--primary-dark);">
+          <i class="fas fa-bullhorn" style="margin-right: 6px; color: var(--accent-orange);"></i> <span id="ppdbNoticeText">Pendaftaran Murid Baru Tahun Ajaran Ini Resmi Dibuka!</span>
+        </div>
+
+        <div class="ppdb-grid">
+          <div>
+            <h3 style="color: var(--secondary); font-size: clamp(1.4rem, 2.5vw, 1.8rem); margin-bottom: 14px;">Alur & Syarat Pendaftaran</h3>
+            
+            <!-- ALUR PENDAFTARAN DINAMIS HASIL PENGATURAN CMS -->
+            <div id="ppdbStepsContainer" style="margin-bottom: 25px;"></div>
+
+            <!-- SYARAT PENDAFTARAN DINAMIS -->
+            <div style="margin-top: 25px; padding: 18px; background: var(--bg-subtle); border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+              <h4 style="color: var(--primary-dark); font-size: 1.05rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-clipboard-list" style="color: var(--secondary);"></i> Dokumen & Syarat Pendaftaran
+              </h4>
+              <ul id="ppdbSyaratList" style="list-style-type: disc; padding-left: 20px; font-size: 0.88rem; color: var(--text-muted); line-height: 1.7;"></ul>
+            </div>
+
+            <!-- BANNER LINK GOOGLE FORM UNTUK DATA PPDB LENGKAP -->
+            <div style="margin-top: 20px; padding: 20px; background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 100%); border-radius: var(--radius-md); border: 2px dashed var(--primary); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);">
+              <h4 style="color: var(--primary-dark); font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                <i class="fab fa-google" style="color: #ea4335;"></i> Formulir Pendaftaran Lengkap (Google Form)
+              </h4>
+              <p style="font-size: 0.88rem; color: var(--text-main); margin-bottom: 14px; line-height: 1.5;">
+                Ingin mengisi biodata calon siswa, riwayat kesehatan, dan unggah dokumen pendukung secara lebih terperinci? Silakan isi formulir resmi kami via Google Form.
+              </p>
+              <a id="ppdbGoogleFormLink" href="#" target="_blank" class="btn btn-primary" style="font-size: 0.88rem; padding: 10px 20px;">
+                <i class="fas fa-external-link-alt"></i> Buka Google Form Lengkap
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="font-size: 1.25rem; color: var(--primary); margin-bottom: 16px;"><i class="fas fa-edit"></i> Formulir Cepat Murid Baru</h4>
+            <form id="ppdbForm" onsubmit="submitPPDB(event)">
+              <div class="form-group">
+                <label>Nama Lengkap Anak</label>
+                <input type="text" id="ppdbNamaAnak" class="form-control" required placeholder="Contoh: Ananda Rizky">
+              </div>
+              <div class="form-group">
+                <label>Tempat, Tanggal Lahir</label>
+                <input type="text" id="ppdbTTL" class="form-control" required placeholder="Contoh: Jakarta, 12 Mei 2021">
+              </div>
+              <div class="form-group">
+                <label>Jenis Kelamin</label>
+                <select id="ppdbJK" class="form-control">
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Nama Orang Tua / Wali</label>
+                <input type="text" id="ppdbNamaOrtu" class="form-control" required placeholder="Nama Ayah / Ibu">
+              </div>
+              <div class="form-group">
+                <label>Nomor WhatsApp Ortu</label>
+                <input type="tel" id="ppdbWaOrtu" class="form-control" required placeholder="081234567890">
+              </div>
+              <button type="submit" id="ppdbSubmitBtn" class="btn btn-secondary" style="width: 100%; justify-content: center;">
+                <i class="fab fa-whatsapp"></i> Kirim Form Pendaftaran Cepat
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 7. PAGE: ALUMNI ==================== -->
+    <div id="view-alumni" class="page-view container section-padding">
+      <div class="page-banner">
+        <h1>Jejaring Alumni & Kesan Alumni</h1>
+        <div class="breadcrumb"><a onclick="navigateTo('home')">Home</a> / <span>Alumni</span></div>
+      </div>
+
+      <div class="news-controls">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="alumniSearchInput" placeholder="Cari nama alumni..." onkeyup="filterAlumni()">
+        </div>
+        <div style="font-size: 0.9rem; color: var(--text-muted);">
+          Portal Kebanggaan PAUD Ceria Bangsa
+        </div>
+      </div>
+
+      <div class="alumni-grid" id="alumniGridDisplay"></div>
+    </div>
+
+    <!-- ==================== 8. PAGE: EMAIL, KONTAK & FAQ ==================== -->
+    <div id="view-faq" class="page-view container section-padding">
+      <div class="page-banner">
+        <h1>Email, Kontak & Tanya Jawab (FAQ)</h1>
+        <div class="breadcrumb"><a onclick="navigateTo('home')">Home</a> / <span>Email & FAQ</span></div>
+      </div>
+
+      <div class="ppdb-card" style="margin-bottom: 35px; border-color: var(--accent-yellow-light);">
+        <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 18px;"><i class="fas fa-address-book"></i> Informasi Kontak & Operasional</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px;">
+          <div>
+            <h4 style="color: var(--primary); margin-bottom: 6px; font-size: 1.05rem;"><i class="fas fa-map-marker-alt"></i> Alamat Sekolah</h4>
+            <p id="pageContactAddress" style="color: var(--text-muted); font-size: 0.92rem;"></p>
+          </div>
+          <div>
+            <h4 style="color: var(--accent-orange); margin-bottom: 6px; font-size: 1.05rem;"><i class="fas fa-envelope"></i> Email Resmi</h4>
+            <p id="pageContactEmail" style="color: var(--text-muted); font-size: 0.92rem;"></p>
+          </div>
+          <div>
+            <h4 style="color: var(--secondary); margin-bottom: 6px; font-size: 1.05rem;"><i class="fab fa-whatsapp"></i> WhatsApp / Kontak</h4>
+            <p id="pageContactPhone" style="color: var(--text-muted); font-size: 0.92rem;"></p>
+          </div>
+          <div>
+            <h4 style="color: var(--accent-purple); margin-bottom: 6px; font-size: 1.05rem;"><i class="far fa-clock"></i> Jam Operasional</h4>
+            <div id="pageOperatingHours" style="color: var(--text-muted); font-size: 0.9rem;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-accordion" id="faqAccordionDisplay"></div>
+    </div>
+
+    <!-- ==================== 9. PAGE: DYNAMIC CUSTOM PAGES ==================== -->
+    <div id="view-dynamic" class="page-view container section-padding">
+      <div class="page-banner">
+        <h1 id="dynamicPageTitle">Halaman</h1>
+        <div class="breadcrumb"><a onclick="navigateTo('home')">Home</a> / <span id="dynamicBreadcrumb">Info</span></div>
+      </div>
+
+      <div id="dynamicPageBody" class="welcome-card" style="background: var(--bg-surface); padding: clamp(25px, 4vw, 40px); border-radius: var(--radius-lg); box-shadow: var(--card-shadow); max-width: 900px; margin: 0 auto;"></div>
+    </div>
+
+  </main>
+
+  <!-- ==========================================
+       FOOTER SECTION
+       ========================================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand" onclick="navigateTo('home')">
+          <img id="footerLogoImg" src="https://picsum.photos/seed/paudlogo/100/100" alt="Logo PAUD">
+          <span id="footerSiteName">PAUD Ceria Bangsa</span>
+        </div>
+        <p id="footerDesc">Lembaga Pendidikan Anak Usia Dini yang berfokus pada pembentukan karakter unggul, kecerdasan emosional, dan kreativitas sejak usia dini.</p>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Tautan Cepat</h4>
+        <ul class="footer-links">
+          <li><a onclick="navigateTo('home')">Home</a></li>
+          <li><a onclick="navigateTo('profil')">Profil Sekolah</a></li>
+          <li><a onclick="navigateTo('guru')">Guru & Staf</a></li>
+          <li><a onclick="navigateTo('alumni')">Data Alumni</a></li>
+          <li><a onclick="navigateTo('ppdb')">Pendaftaran PPDB</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Jam Operasional</h4>
+        <ul class="footer-links" id="footerOperatingHours" style="color: var(--text-muted); font-size: 0.9rem;"></ul>
+      </div>
+
+      <div>
+        <h4 class="footer-title">Kontak Kami</h4>
+        <ul class="footer-links" id="contactInfoList">
+          <li><i class="fas fa-map-marker-alt" style="color: var(--primary);"></i> <span id="contactAddress">Jl. Pendidikan No. 123, Kota Kita</span></li>
+          <li><i class="fas fa-envelope" style="color: var(--accent-orange);"></i> <span id="contactEmail">info@paudceriabangsa.sch.id</span></li>
+          <li><i class="fab fa-whatsapp" style="color: var(--secondary);"></i> <span id="contactPhone">0812-3456-7890</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear"></span> <span id="copyrightSiteName">PAUD Ceria Bangsa</span>. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING BUTTONS -->
+  <a href="#" id="waFloatBtn" class="floating-wa" target="_blank" title="Hubungi via WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <div class="back-to-top" id="backToTopBtn" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+
+  <!-- ==========================================
+       MODALS: ADMIN LOGIN & CMS DASHBOARD
+       ========================================== -->
+  
+  <!-- ADMIN LOGIN MODAL -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content" style="max-width: 420px;">
+      <span class="modal-close" onclick="closeModal('loginModal')">&times;</span>
+      <h3 style="text-align: center; color: var(--primary); margin-bottom: 20px;"><i class="fas fa-user-shield"></i> Login Admin CMS</h3>
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="form-group">
+          <label>Password Admin</label>
+          <input type="password" id="adminPasswordInput" class="form-control" placeholder="Masukkan Password (default: admin123)" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Masuk Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN CMS DASHBOARD MODAL -->
+  <div class="modal" id="adminDashboardModal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeModal('adminDashboardModal')">&times;</span>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap:10px;">
+        <h3 style="color: var(--primary); font-size: 1.35rem;"><i class="fas fa-cogs"></i> Panel Kontrol CMS PAUD</h3>
+        <button class="btn btn-outline" style="padding: 5px 14px; font-size: 0.82rem;" onclick="adminLogout()">Logout</button>
+      </div>
+
+      <!-- CMS Tabs Nav -->
+      <div class="admin-tabs">
+        <button class="admin-tab-btn active" onclick="switchAdminTab('tabSettings', this)">Pengaturan Umum</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabBerita', this)">Kelola Berita</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabGaleri', this)">Kelola Galeri</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabGuru', this)">Kelola Guru</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabAlumni', this)"><i class="fas fa-user-graduate"></i> Kelola Alumni</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabFAQ', this)"><i class="far fa-question-circle"></i> Kelola FAQ</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabPages', this)">Halaman Dinamis</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabPPDB', this)"><i class="fas fa-child"></i> Pengaturan & Data PPDB</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabBackup', this)">Backup & Restore</button>
+      </div>
+
+      <!-- TAB 1: PENGATURAN UMUM, BADGE KUNING & KONTAK -->
+      <div class="tab-content active" id="tabSettings">
+        <form onsubmit="saveGeneralSettings(event)">
+          <div style="background: var(--bg-subtle); padding: 18px; border-radius: 12px; margin-bottom: 20px;">
+            <h4 style="color: var(--primary); margin-bottom: 12px;"><i class="fas fa-sliders-h"></i> Identitas & Tampilan Utama</h4>
+            <div class="form-group">
+              <label>Nama PAUD / Sekolah</label>
+              <input type="text" id="cmsSiteName" class="form-control">
+            </div>
+            
+            <!-- PENGATURAN BADGE KUNING ATAS -->
+            <div style="background: #ffffff; padding: 14px; border-radius: 12px; border: 2px dashed var(--accent-yellow); margin-bottom: 15px;">
+              <h5 style="color: #a16207; margin-bottom: 10px;"><i class="fas fa-star"></i> Pengaturan Badge Kuning (Bar Atas)</h5>
+              <div class="form-group">
+                <label>Teks Label Badge Kuning</label>
+                <input type="text" id="cmsBadgeText" class="form-control" placeholder="Contoh: PAUD CERIA">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Ikon Badge Kuning (Class FontAwesome)</label>
+                <input type="text" id="cmsBadgeIcon" class="form-control" placeholder="Contoh: fas fa-star atau fas fa-bullhorn">
+                <small style="color: var(--text-muted); font-size: 0.8rem; display:block; margin-top:4px;">Contoh ikon: `fas fa-star` (bintang), `fas fa-bullhorn` (pengumuman), `fas fa-heart` (hati), `fas fa-bell` (lonceng).</small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Running Text Informasi</label>
+              <input type="text" id="cmsRunningText" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>URL Logo Sekolah (Gambar)</label>
+              <input type="text" id="cmsSiteLogo" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>URL Banner Hero</label>
+              <input type="text" id="cmsHeroBanner" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Nama Kepala Sekolah</label>
+              <input type="text" id="cmsPrincipalName" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Sambutan Kepala Sekolah</label>
+              <textarea id="cmsPrincipalSpeech" class="form-control" rows="3"></textarea>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-subtle); padding: 18px; border-radius: 12px; margin-bottom: 20px;">
+            <h4 style="color: var(--secondary); margin-bottom: 12px;"><i class="fas fa-envelope-open-text"></i> Kontak & Jam Operasional</h4>
+            <div class="form-group">
+              <label>Email Resmi Sekolah</label>
+              <input type="email" id="cmsContactEmail" class="form-control" placeholder="info@paudceriabangsa.sch.id">
+            </div>
+            <div class="form-group">
+              <label>Nomor Telepon / Kontak Tampilan</label>
+              <input type="text" id="cmsContactPhone" class="form-control" placeholder="0812-3456-7890">
+            </div>
+            <div class="form-group">
+              <label>Nomor WhatsApp Resmi untuk PPDB (Format: 6281234567890)</label>
+              <input type="text" id="cmsWaNumber" class="form-control">
+            </div>
+            <div class="form-group">
+              <label>Alamat Lengkap Sekolah</label>
+              <input type="text" id="cmsContactAddress" class="form-control" placeholder="Jl. Pendidikan No. 123, Kota Kita">
+            </div>
+            <div class="form-group">
+              <label>Jam Operasional Sekolah (Tulis satu jadwal per baris)</label>
+              <textarea id="cmsOperatingHours" class="form-control" rows="3" placeholder="Senin - Kamis: 07.30 - 11.00&#10;Jumat: 07.30 - 10.00&#10;Sabtu - Minggu: Libur"></textarea>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-subtle); padding: 18px; border-radius: 12px; margin-bottom: 20px;">
+            <h4 style="color: var(--accent-orange); margin-bottom: 12px;"><i class="fas fa-key"></i> Keamanan Admin</h4>
+            <div class="form-group">
+              <label>Ganti Password Admin</label>
+              <input type="text" id="cmsAdminPass" class="form-control" placeholder="Password Baru">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;"><i class="fas fa-save"></i> Simpan Seluruh Pengaturan</button>
+        </form>
+      </div>
+
+      <!-- TAB 2: KELOLA BERITA -->
+      <div class="tab-content" id="tabBerita">
+        <h4 style="margin-bottom: 12px;">Tambah Berita Baru</h4>
+        <form onsubmit="saveNewsItem(event)" style="margin-bottom: 20px; background: var(--bg-subtle); padding: 18px; border-radius: 12px;">
+          <div class="form-group">
+            <label>Judul Berita</label>
+            <input type="text" id="newsTitleInput" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>URL Gambar Thumbnail</label>
+            <input type="text" id="newsImgInput" class="form-control" placeholder="https://..." required>
+          </div>
+          <div class="form-group">
+            <label>Isi Berita</label>
+            <textarea id="newsContentInput" class="form-control" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-secondary"><i class="fas fa-plus"></i> Simpan Berita</button>
+        </form>
+
+        <h4>Daftar Berita</h4>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Judul</th>
+                <th>Tanggal</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="cmsNewsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: KELOLA GALERI -->
+      <div class="tab-content" id="tabGaleri">
+        <h4 style="margin-bottom: 12px;">Tambah Foto Galeri</h4>
+        <form onsubmit="saveGalleryItem(event)" style="margin-bottom: 20px; background: var(--bg-subtle); padding: 18px; border-radius: 12px;">
+          <div class="form-group">
+            <label>Judul Momen / Foto</label>
+            <input type="text" id="galTitleInput" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>URL Gambar</label>
+            <input type="text" id="galImgInput" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Kategori</label>
+            <select id="galCatInput" class="form-control">
+              <option value="kegiatan">Kegiatan</option>
+              <option value="fasilitas">Fasilitas</option>
+              <option value="prestasi">Prestasi</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-secondary"><i class="fas fa-plus"></i> Tambah Foto</button>
+        </form>
+
+        <h4>Daftar Galeri</h4>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Judul</th>
+                <th>Kategori</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="cmsGalleryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: KELOLA GURU -->
+      <div class="tab-content" id="tabGuru">
+        <h4 style="margin-bottom: 12px;">Tambah Data Guru</h4>
+        <form onsubmit="saveTeacherItem(event)" style="margin-bottom: 20px; background: var(--bg-subtle); padding: 18px; border-radius: 12px;">
+          <div class="form-group">
+            <label>Nama Guru & Gelar</label>
+            <input type="text" id="teachNameInput" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>Jabatan / Peran</label>
+            <input type="text" id="teachRoleInput" class="form-control" placeholder="Contoh: Guru Kelas A" required>
+          </div>
+          <div class="form-group">
+            <label>URL Foto Guru</label>
+            <input type="text" id="teachImgInput" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-secondary"><i class="fas fa-plus"></i> Tambah Guru</button>
+        </form>
+
+        <h4>Daftar Guru & Staf</h4>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Jabatan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="cmsTeachersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 5: KELOLA ALUMNI -->
+      <div class="tab-content" id="tabAlumni">
+        <h4 style="margin-bottom: 12px;">Tambah Data Alumni Baru</h4>
+        <form onsubmit="saveAlumniItem(event)" style="margin-bottom: 20px; background: var(--bg-subtle); padding: 18px; border-radius: 12px;">
+          <div class="form-group">
+            <label>Nama Lengkap Alumni</label>
+            <input type="text" id="alumniNameInput" class="form-control" required placeholder="Contoh: Ananda Ahmad Rayhan">
+          </div>
+          <div class="form-group">
+            <label>Tahun Kelulusan PAUD</label>
+            <input type="number" id="alumniYearInput" class="form-control" required placeholder="Contoh: 2025">
+          </div>
+          <div class="form-group">
+            <label>Sekolah / SD Saat Ini</label>
+            <input type="text" id="alumniSchoolInput" class="form-control" placeholder="Contoh: SDN 01 Utama" required>
+          </div>
+          <div class="form-group">
+            <label>URL Foto Alumni</label>
+            <input type="text" id="alumniPhotoInput" class="form-control" placeholder="https://..." required>
+          </div>
+          <div class="form-group">
+            <label>Pesan, Kesan / Testimoni</label>
+            <textarea id="alumniQuoteInput" class="form-control" rows="3" placeholder="Tuliskan pesan atau kesan alumni..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-secondary"><i class="fas fa-plus"></i> Simpan Alumni</button>
+        </form>
+
+        <h4>Daftar Alumni Terdaftar</h4>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Tahun Lulus</th>
+                <th>Sekolah Sekarang</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="cmsAlumniTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 6: KELOLA FAQ / TANYA JAWAB -->
+      <div class="tab-content" id="tabFAQ">
+        <h4 style="margin-bottom: 12px;">Tambah Tanya Jawab (FAQ) Baru</h4>
+        <form onsubmit="saveFAQItem(event)" style="margin-bottom: 20px; background: var(--bg-subtle); padding: 18px; border-radius: 12px;">
+          <div class="form-group">
+            <label>Pertanyaan</label>
+            <input type="text" id="faqQuestionInput" class="form-control" placeholder="Contoh: Berapa usia minimal pendaftaran siswa?" required>
+          </div>
+          <div class="form-group">
+            <label>Jawaban</label>
+            <textarea id="faqAnswerInput" class="form-control" rows="3" placeholder="Tuliskan jawaban penjelasan..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-secondary"><i class="fas fa-plus"></i> Simpan FAQ</button>
+        </form>
+
+        <h4>Daftar FAQ / Tanya Jawab</h4>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th style="width: 35%;">Pertanyaan</th>
+                <th>Jawaban</th>
+                <th style="width: 80px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="cmsFAQTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 7: HALAMAN DINAMIS -->
+      <div class="tab-content" id="tabPages">
+        <h4 style="margin-bottom: 12px;">Buat Halaman Kustom Baru</h4>
+        <form onsubmit="saveDynamicPage(event)" style="margin-bottom: 20px; background: var(--bg-subtle); padding: 18px; border-radius: 12px;">
+          <div class="form-group">
+            <label>Judul Halaman (Muncul di Menu Navigasi)</label>
+            <input type="text" id="pageTitleInput" class="form-control" required placeholder="Contoh: Ekstrakurikuler">
+          </div>
+          <div class="form-group">
+            <label>Isi Konten Halaman (Bisa menggunakan HTML)</label>
+            <textarea id="pageContentInput" class="form-control" rows="5" required placeholder="Tuliskan isi informasi..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-secondary"><i class="fas fa-plus"></i> Buat Halaman</button>
+        </form>
+
+        <h4>Daftar Halaman Kustom</h4>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Judul Halaman</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="cmsPagesTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 8: PENGATURAN & DATA PPDB SUBMISSION -->
+      <div class="tab-content" id="tabPPDB">
+        <!-- FORM PENGATURAN HALAMAN PPDB -->
+        <div style="background: var(--bg-subtle); padding: 20px; border-radius: 14px; border: 2px dashed var(--primary); margin-bottom: 30px;">
+          <h4 style="color: var(--primary); margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
+            <i class="fas fa-sliders-h"></i> Pengaturan Tampilan & Informasi Halaman PPDB
+          </h4>
+          <form onsubmit="savePPDBSettings(event)">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; margin-bottom: 15px;">
+              <div class="form-group">
+                <label>Status Pendaftaran PPDB</label>
+                <select id="cmsPpdbStatus" class="form-control">
+                  <option value="open">DIBUKA (Form Aktif)</option>
+                  <option value="closed">DITUTUP (Form Nonaktif)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>URL Brosur / Panduan PPDB (PDF/Gambar)</label>
+                <input type="text" id="cmsPpdbBrosurUrl" class="form-control" placeholder="https://...">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Teks Pengumuman / Headline PPDB</label>
+              <input type="text" id="cmsPpdbNotice" class="form-control" placeholder="Contoh: Pendaftaran Murid Baru Tahun Ajaran Ini Resmi Dibuka!">
+            </div>
+
+            <!-- PENGATURAN ALUR PENDAFTARAN DINAMIS -->
+            <div class="form-group">
+              <label>Alur Pendaftaran (Tulis satu alur per baris. Format: Judul Alur | Deskripsi Alur)</label>
+              <textarea id="cmsPpdbSteps" class="form-control" rows="4" placeholder="Pengisian Form | Isi data lengkap calon siswa & orang tua.&#10;Konfirmasi WhatsApp | Kirim pesan verifikasi otomatis ke nomor panitia.&#10;Penyerahan Berkas | Membawa akta kelahiran & KK ke sekolah."></textarea>
+              <small style="color: var(--text-muted); font-size: 0.8rem; display:block; margin-top:4px;">Gunakan tanda pemisah `|` untuk memisahkan Judul Alur dan Deskripsinya.</small>
+            </div>
+
+            <div class="form-group">
+              <label>Dokumen & Syarat Pendaftaran (Tulis satu syarat per baris)</label>
+              <textarea id="cmsPpdbSyarat" class="form-control" rows="4" placeholder="Foto/Scan Akta Kelahiran Anak&#10;Foto/Scan Kartu Keluarga (KK)&#10;Usia minimal 3 Tahun per 1 Juli&#10;Pasfoto berwarna ukuran 3x4"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>URL Google Form Pendaftaran Lengkap</label>
+              <input type="text" id="cmsGoogleFormUrl" class="form-control" placeholder="https://forms.gle/...">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="padding: 10px 22px; font-size: 0.9rem;">
+              <i class="fas fa-save"></i> Simpan Pengaturan PPDB
+            </button>
+          </form>
+        </div>
+
+        <!-- TABEL DATA PENDAFTAR -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap:wrap; gap:8px;">
+          <h4 style="color: var(--primary);"><i class="fas fa-users"></i> Pendaftar PPDB Online Masuk</h4>
+          <button class="btn btn-outline" style="padding: 4px 12px; font-size: 0.82rem;" onclick="clearPPDBData()">Hapus Semua Data PPDB</button>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Nama Anak</th>
+                <th>TTL</th>
+                <th>JK</th>
+                <th>Orang Tua</th>
+                <th>WhatsApp</th>
+                <th>Tanggal</th>
+              </tr>
+            </thead>
+            <tbody id="cmsPPDBTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 9: BACKUP & RESTORE -->
+      <div class="tab-content" id="tabBackup">
+        <h4 style="margin-bottom: 10px;">Backup & Restore Data Website (JSON)</h4>
+        <p style="color: var(--text-muted); font-size:0.9rem; margin-bottom: 18px;">Ekspor seluruh isi website ke file JSON atau impor file backup sebelumnya.</p>
+
+        <div style="display:flex; gap:12px; margin-bottom:22px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="exportDataJSON()"><i class="fas fa-download"></i> Ekspor Data JSON</button>
+        </div>
+
+        <div style="background: var(--bg-subtle); padding: 18px; border-radius: 12px;">
+          <label style="font-weight: 600; display: block; margin-bottom: 8px; font-size: 0.92rem;">Restore Data dari File JSON</label>
+          <input type="file" id="jsonFileInput" accept=".json" class="form-control" style="margin-bottom: 12px;">
+          <button class="btn btn-orange" onclick="importDataJSON()"><i class="fas fa-upload"></i> Impor Data Backup</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL FOR GALLERY -->
+  <div class="modal" id="lightboxModal">
+    <div class="modal-content" style="max-width: 750px; text-align: center; background: transparent; box-shadow: none;">
+      <span class="modal-close" style="color: #fff; font-size: 1.5rem; background: rgba(0,0,0,0.5);" onclick="closeModal('lightboxModal')">&times;</span>
+      <img id="lightboxTargetImg" src="" class="lightbox-img" alt="Enlarged View">
+      <h4 id="lightboxCaption" style="color: #fff; margin-top: 15px; font-weight: 500;"></h4>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       JAVASCRIPT LOGIC
+       ========================================== -->
+  <script>
+    /* DEFAULT DATA STORE */
+    const defaultData = {
+      settings: {
+        siteName: "PAUD Ceria Bangsa",
+        badgeText: "PAUD CERIA",
+        badgeIcon: "fas fa-star",
+        googleFormUrl: "https://docs.google.com/forms",
+        runningText: "Selamat Datang di PAUD Ceria Bangsa - Penerimaan Peserta Didik Baru (PPDB) Tahun Ajaran Ini Telah Dibuka! Segera Daftar!",
+        logoUrl: "https://picsum.photos/seed/paudlogo/100/100",
+        heroBannerUrl: "https://picsum.photos/seed/kidslearning/600/400",
+        principalName: "Bunda Hj. Siti Rahmah, S.Pd.",
+        principalSpeech: "Assalamu'alaikum Warahmatullahi Wabarakatuh. Selamat datang di PAUD Ceria Bangsa. Kami berkomitmen untuk mendampingi setiap langkah tumbuh kembang anak usia dini secara optimal. Melalui kurikulum berwawasan lingkungan dan kasih sayang, kami mengasah kecerdasan emosional, spiritual, dan intelektual anak sejak dini.",
+        waNumber: "6281234567890",
+        contactEmail: "info@paudceriabangsa.sch.id",
+        contactPhone: "0812-3456-7890",
+        contactAddress: "Jl. Pendidikan No. 123, Kota Kita",
+        operatingHours: "Senin - Kamis: 07.30 - 11.00\nJumat: 07.30 - 10.00\nSabtu - Minggu: Libur",
+        adminPass: "admin123",
+        // Pengaturan Halaman PPDB
+        ppdbStatus: "open",
+        ppdbNotice: "Pendaftaran Murid Baru Tahun Ajaran Ini Resmi Dibuka!",
+        ppdbSteps: "Pengisian Form | Isi data lengkap calon siswa & orang tua.\nKonfirmasi WhatsApp | Kirim pesan verifikasi otomatis ke nomor panitia.\nPenyerahan Berkas | Membawa akta kelahiran & KK ke sekolah.",
+        ppdbSyarat: "Foto/Scan Akta Kelahiran Anak\nFoto/Scan Kartu Keluarga (KK)\nUsia minimal 3 Tahun per 1 Juli\nPasfoto berwarna ukuran 3x4 (2 lembar)",
+        ppdbBrosurUrl: "#"
+      },
+      news: [
+        {
+          id: 1,
+          title: "Kegiatan Outbound Ceria di Taman Kota",
+          date: "24 Juli 2026",
+          image: "https://picsum.photos/seed/outbound/400/250",
+          content: "Seluruh murid PAUD Ceria Bangsa mengikuti kegiatan pembelajaran luar kelas (outbound) yang penuh kegembiraan di Taman Kota."
+        },
+        {
+          id: 2,
+          title: "Lomba Mewarnai & Kreativitas Anak",
+          date: "15 Juli 2026",
+          image: "https://picsum.photos/seed/coloring/400/250",
+          content: "Anak-anak mengekspresikan imajinasi mereka dalam Lomba Mewarnai bersama para bunda guru dan orang tua pendamping."
+        }
+      ],
+      gallery: [
+        { id: 1, title: "Pentas Seni Anak", category: "kegiatan", image: "https://picsum.photos/seed/stage/400/300" },
+        { id: 2, title: "Ruang Kelas A yang Nyaman", category: "fasilitas", image: "https://picsum.photos/seed/classroom/400/300" },
+        { id: 3, title: "Juara Lomba Tari Cilik", category: "prestasi", image: "https://picsum.photos/seed/trophy/400/300" }
+      ],
+      teachers: [
+        { id: 1, name: "Bunda Siti Rahmah, S.Pd.", role: "Kepala Sekolah", image: "https://picsum.photos/seed/teacher1/200/200" },
+        { id: 2, name: "Bunda Anita, S.Pd.", role: "Guru Kelas A (3-4 Tahun)", image: "https://picsum.photos/seed/teacher2/200/200" },
+        { id: 3, name: "Bunda Rina, S.Pd.", role: "Guru Kelas B (5-6 Tahun)", image: "https://picsum.photos/seed/teacher3/200/200" }
+      ],
+      alumni: [
+        {
+          id: 1,
+          name: "Ahmad Rayhan",
+          graduationYear: "2024",
+          currentSchool: "SDN 01 Utama",
+          photo: "https://picsum.photos/seed/alumni1/200/200",
+          quote: "Belajar di PAUD Ceria Bangsa sangat seru dan berkesan! Bunda gurunya sabar sekali."
+        },
+        {
+          id: 2,
+          name: "Siti Aisyah",
+          graduationYear: "2025",
+          currentSchool: "SD IT Al-Azhar",
+          photo: "https://picsum.photos/seed/alumni2/200/200",
+          quote: "Aku jadi berani dan mandiri waktu masuk SD. Terima kasih Bunda-Bunda Guru!"
+        }
+      ],
+      faqs: [
+        { q: "Berapa usia minimal pendaftaran siswa?", a: "Usia minimal pendaftaran adalah 3 tahun untuk kelompok bermain (KB) dan 4-6 tahun untuk Kelompok A/B." },
+        { q: "Apa saja jam belajar di PAUD Ceria Bangsa?", a: "Jam belajar dilaksanakan dari Senin hingga Kamis pukul 07.30 - 11.00 WIB, dan Jumat pukul 07.30 - 10.00 WIB." }
+      ],
+      pages: [],
+      ppdbSubmissions: []
+    };
+
+    /* HELPER SAFE DOM SETTERS */
+    function safeSetText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.innerText = text || '';
+    }
+
+    function safeSetSrc(id, src) {
+      const el = document.getElementById(id);
+      if (el) el.src = src || '';
+    }
+
+    function safeSetValue(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.value = val || '';
+    }
+
+    /* SAFE LOCALSTORAGE GETTER */
+    function getStoredData() {
+      try {
+        const raw = localStorage.getItem('paud_cms_data');
+        if (!raw) {
+          localStorage.setItem('paud_cms_data', JSON.stringify(defaultData));
+          return defaultData;
+        }
+        const data = JSON.parse(raw);
+        if (!data || typeof data !== 'object') throw new Error('Data tidak valid');
+        if (!data.settings) data.settings = defaultData.settings;
+        if (!data.settings.badgeText) data.settings.badgeText = defaultData.settings.badgeText;
+        if (!data.settings.badgeIcon) data.settings.badgeIcon = defaultData.settings.badgeIcon;
+        if (!data.settings.googleFormUrl) data.settings.googleFormUrl = defaultData.settings.googleFormUrl;
+        
+        // PPDB fallbacks
+        if (!data.settings.ppdbStatus) data.settings.ppdbStatus = defaultData.settings.ppdbStatus;
+        if (!data.settings.ppdbNotice) data.settings.ppdbNotice = defaultData.settings.ppdbNotice;
+        if (!data.settings.ppdbSteps) data.settings.ppdbSteps = defaultData.settings.ppdbSteps;
+        if (!data.settings.ppdbSyarat) data.settings.ppdbSyarat = defaultData.settings.ppdbSyarat;
+        if (!data.settings.ppdbBrosurUrl) data.settings.ppdbBrosurUrl = defaultData.settings.ppdbBrosurUrl;
+
+        if (!data.alumni) data.alumni = defaultData.alumni;
+        if (!data.news) data.news = defaultData.news;
+        if (!data.gallery) data.gallery = defaultData.gallery;
+        if (!data.teachers) data.teachers = defaultData.teachers;
+        if (!data.faqs) data.faqs = defaultData.faqs;
+        if (!data.pages) data.pages = defaultData.pages;
+        if (!data.ppdbSubmissions) data.ppdbSubmissions = [];
+        return data;
+      } catch (err) {
+        console.warn('Gagal membaca LocalStorage, memulihkan ke default.', err);
+        localStorage.setItem('paud_cms_data', JSON.stringify(defaultData));
+        return defaultData;
+      }
+    }
+
+    function saveStoredData(data) {
+      localStorage.setItem('paud_cms_data', JSON.stringify(data));
+      renderWebsiteData();
+    }
+
+    /* RESPONSIVE MOBILE NAV DRAWER */
+    function toggleMobileNav(isOpen) {
+      const navMenu = document.getElementById('navMenu');
+      const overlay = document.getElementById('navOverlay');
+      if (navMenu && overlay) {
+        if (isOpen) {
+          navMenu.classList.add('active');
+          overlay.classList.add('active');
+        } else {
+          navMenu.classList.remove('active');
+          overlay.classList.remove('active');
+        }
+      }
+    }
+
+    /* SPA NAVIGATION SYSTEM */
+    function navigateTo(viewId, customPageId = null) {
+      document.querySelectorAll('.page-view').forEach(view => {
+        view.classList.remove('active');
+      });
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('active');
+      });
+
+      toggleMobileNav(false);
+
+      if (viewId === 'dynamic' && customPageId) {
+        const data = getStoredData();
+        const page = (data.pages || []).find(p => p.id === customPageId);
+        if (page) {
+          safeSetText('dynamicPageTitle', page.title);
+          safeSetText('dynamicBreadcrumb', page.title);
+          const bodyEl = document.getElementById('dynamicPageBody');
+          if (bodyEl) bodyEl.innerHTML = page.content || '';
+          const target = document.getElementById('view-dynamic');
+          if (target) target.classList.add('active');
+        }
+      } else {
+        const targetView = document.getElementById(`view-${viewId}`);
+        if (targetView) {
+          targetView.classList.add('active');
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* RENDER DATA TO DOM */
+    function renderWebsiteData() {
+      const data = getStoredData();
+      const s = data.settings || {};
+
+      safeSetText('siteNameBrand', s.siteName);
+      safeSetText('footerSiteName', s.siteName);
+      safeSetText('copyrightSiteName', s.siteName);
+      safeSetText('siteTitleTag', (s.siteName || 'PAUD Ceria') + " - Tempat Belajar, Bermain & Tumbuh Ceria");
+      
+      // Render Badge Kuning Atas (Icon + Teks)
+      safeSetText('runningBadgeText', s.badgeText || 'PAUD CERIA');
+      const iconEl = document.getElementById('runningBadgeIcon');
+      if (iconEl) iconEl.className = s.badgeIcon || 'fas fa-star';
+
+      // Render Google Form Link PPDB
+      const gfLink = document.getElementById('ppdbGoogleFormLink');
+      if (gfLink) gfLink.href = s.googleFormUrl || 'https://docs.google.com/forms';
+
+      safeSetText('runningTextDisplay', s.runningText);
+      safeSetSrc('siteLogoImg', s.logoUrl);
+      safeSetSrc('footerLogoImg', s.logoUrl);
+      safeSetSrc('heroBannerImg', s.heroBannerUrl);
+
+      safeSetText('homePrincipalName', s.principalName);
+      safeSetText('homePrincipalSpeech', s.principalSpeech);
+
+      safeSetText('profilPrincipalName', s.principalName);
+      safeSetText('profilPrincipalSpeech', s.principalSpeech);
+
+      safeSetText('contactAddress', s.contactAddress);
+      safeSetText('contactEmail', s.contactEmail);
+      safeSetText('contactPhone', s.contactPhone);
+
+      safeSetText('pageContactAddress', s.contactAddress);
+      safeSetText('pageContactEmail', s.contactEmail);
+      safeSetText('pageContactPhone', s.contactPhone);
+
+      // Render Pengaturan Khusus PPDB
+      const badgeEl = document.getElementById('ppdbStatusBadge');
+      const submitBtn = document.getElementById('ppdbSubmitBtn');
+      if (badgeEl) {
+        if (s.ppdbStatus === 'closed') {
+          badgeEl.className = 'status-badge-closed';
+          badgeEl.innerHTML = '<i class="fas fa-times-circle"></i> Status PPDB: DITUTUP';
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-lock"></i> Pendaftaran Sedang Ditutup';
+            submitBtn.style.opacity = '0.6';
+            submitBtn.style.cursor = 'not-allowed';
+          }
+        } else {
+          badgeEl.className = 'status-badge-open';
+          badgeEl.innerHTML = '<i class="fas fa-check-circle"></i> Status PPDB: DIBUKA';
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fab fa-whatsapp"></i> Kirim Form Pendaftaran Cepat';
+            submitBtn.style.opacity = '1';
+            submitBtn.style.cursor = 'pointer';
+          }
+        }
+      }
+
+      safeSetText('ppdbNoticeText', s.ppdbNotice);
+
+      const brosurLink = document.getElementById('ppdbBrosurLink');
+      if (brosurLink) brosurLink.href = s.ppdbBrosurUrl || '#';
+
+      // Render Alur Pendaftaran PPDB Dinamis
+      const stepsContainer = document.getElementById('ppdbStepsContainer');
+      if (stepsContainer) {
+        const stepsText = s.ppdbSteps || defaultData.settings.ppdbSteps;
+        const lines = stepsText.split('\n').filter(l => l.trim() !== '');
+        stepsContainer.innerHTML = lines.map((line, idx) => {
+          const parts = line.split('|');
+          const title = parts[0] ? parts[0].trim() : `Langkah ${idx + 1}`;
+          const desc = parts[1] ? parts[1].trim() : '';
+          return `
+            <div class="step-item">
+              <div class="step-num">${idx + 1}</div>
+              <div>
+                <strong>${title}</strong>
+                ${desc ? `<p style="font-size: 0.88rem; color: var(--text-muted);">${desc}</p>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render Syarat PPDB List
+      const syaratListEl = document.getElementById('ppdbSyaratList');
+      if (syaratListEl) {
+        const syaratLines = (s.ppdbSyarat || '').split('\n').filter(l => l.trim() !== '');
+        syaratListEl.innerHTML = syaratLines.map(line => `<li>${line}</li>`).join('');
+      }
+
+      const hoursLines = (s.operatingHours || '').split('\n').filter(l => l.trim() !== '');
+      const footerHoursEl = document.getElementById('footerOperatingHours');
+      const pageHoursEl = document.getElementById('pageOperatingHours');
+
+      if(footerHoursEl) {
+        footerHoursEl.innerHTML = hoursLines.map(line => `<li>${line}</li>`).join('');
+      }
+      if(pageHoursEl) {
+        pageHoursEl.innerHTML = hoursLines.map(line => `<p style="margin-bottom:4px;"><i class="far fa-clock" style="color:var(--primary); font-size:0.8rem;"></i> ${line}</p>`).join('');
+      }
+
+      const waBtn = document.getElementById('waFloatBtn');
+      if (waBtn) waBtn.href = "https://wa.me/" + (s.waNumber || '6281234567890');
+
+      safeSetText('currentYear', new Date().getFullYear());
+
+      renderHomeNewsPreview(data.news || []);
+      renderNewsGrid(data.news || []);
+      renderGalleryGrid(data.gallery || []);
+      renderTeachersGrid(data.teachers || []);
+      renderAlumniGrid(data.alumni || []);
+      renderFAQs(data.faqs || []);
+      renderDynamicNavLinks(data.pages || []);
+    }
+
+    function renderHomeNewsPreview(newsList) {
+      const container = document.getElementById('homeNewsPreview');
+      if (!container) return;
+      container.innerHTML = '';
+      newsList.slice(0, 3).forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'news-card';
+        card.innerHTML = `
+          <img src="${item.image}" alt="${item.title}" class="news-img">
+          <div class="news-body">
+            <div class="news-meta"><i class="far fa-calendar"></i> ${item.date}</div>
+            <h3 class="news-title">${item.title}</h3>
+            <p class="news-excerpt">${item.content}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderNewsGrid(newsList) {
+      const container = document.getElementById('newsGridDisplay');
+      if (!container) return;
+      container.innerHTML = '';
+      newsList.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'news-card';
+        card.innerHTML = `
+          <img src="${item.image}" alt="${item.title}" class="news-img">
+          <div class="news-body">
+            <div class="news-meta"><i class="far fa-calendar"></i> ${item.date}</div>
+            <h3 class="news-title">${item.title}</h3>
+            <p class="news-excerpt">${item.content}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterNews() {
+      const input = document.getElementById('newsSearchInput');
+      if (!input) return;
+      const query = input.value.toLowerCase();
+      const data = getStoredData();
+      const filtered = (data.news || []).filter(n => n.title.toLowerCase().includes(query) || n.content.toLowerCase().includes(query));
+      renderNewsGrid(filtered);
+    }
+
+    function renderGalleryGrid(galleryList) {
+      const container = document.getElementById('galleryGridDisplay');
+      if (!container) return;
+      container.innerHTML = '';
+      galleryList.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'gallery-item';
+        card.onclick = () => openLightbox(item.image, item.title);
+        card.innerHTML = `
+          <img src="${item.image}" alt="${item.title}">
+          <div class="gallery-overlay">
+            <i class="fas fa-search-plus"></i>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterGallery(category, btnEl) {
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const data = getStoredData();
+      const list = data.gallery || [];
+      if (category === 'all') {
+        renderGalleryGrid(list);
+      } else {
+        renderGalleryGrid(list.filter(g => g.category === category));
+      }
+    }
+
+    function renderTeachersGrid(teachersList) {
+      const container = document.getElementById('teachersGridDisplay');
+      if (!container) return;
+      container.innerHTML = '';
+      teachersList.forEach(t => {
+        const card = document.createElement('div');
+        card.className = 'teacher-card';
+        card.innerHTML = `
+          <img src="${t.image}" alt="${t.name}" class="teacher-avatar">
+          <h4 class="teacher-name">${t.name}</h4>
+          <p class="teacher-role">${t.role}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderAlumniGrid(alumniList) {
+      const container = document.getElementById('alumniGridDisplay');
+      if (!container) return;
+      container.innerHTML = '';
+      if (!alumniList || alumniList.length === 0) {
+        container.innerHTML = '<p style="text-align:center; color: var(--text-muted); grid-column: 1/-1;">Belum ada data alumni terdaftar.</p>';
+        return;
+      }
+      alumniList.forEach(a => {
+        const card = document.createElement('div');
+        card.className = 'alumni-card';
+        card.innerHTML = `
+          <span class="alumni-badge"><i class="fas fa-graduation-cap"></i> Lulus ${a.graduationYear}</span>
+          <img src="${a.photo}" alt="${a.name}" class="alumni-avatar">
+          <h4 class="alumni-name">${a.name}</h4>
+          <p class="alumni-school"><i class="fas fa-school"></i> ${a.currentSchool}</p>
+          <p class="alumni-quote">"${a.quote || 'Bangga menjadi bagian dari PAUD Ceria'}"</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterAlumni() {
+      const input = document.getElementById('alumniSearchInput');
+      if (!input) return;
+      const query = input.value.toLowerCase();
+      const data = getStoredData();
+      const filtered = (data.alumni || []).filter(a => a.name.toLowerCase().includes(query) || a.currentSchool.toLowerCase().includes(query) || a.graduationYear.includes(query));
+      renderAlumniGrid(filtered);
+    }
+
+    function renderFAQs(faqs) {
+      const container = document.getElementById('faqAccordionDisplay');
+      if (!container) return;
+      container.innerHTML = '';
+      if (!faqs || faqs.length === 0) {
+        container.innerHTML = '<p style="text-align:center; color: var(--text-muted);">Belum ada daftar Tanya Jawab (FAQ).</p>';
+        return;
+      }
+      faqs.forEach((faq, index) => {
+        const item = document.createElement('div');
+        item.className = 'faq-item';
+        item.innerHTML = `
+          <div class="faq-header" onclick="toggleFAQ(${index})">
+            <span><i class="far fa-question-circle" style="color: var(--primary);"></i> ${faq.q}</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-body" id="faqBody${index}">${faq.a}</div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function toggleFAQ(index) {
+      const items = document.querySelectorAll('.faq-item');
+      if (items[index]) items[index].classList.toggle('open');
+    }
+
+    function renderDynamicNavLinks(pages) {
+      const container = document.getElementById('dynamicNavLinks');
+      if (!container) return;
+      container.innerHTML = '';
+      pages.forEach(p => {
+        const link = document.createElement('a');
+        link.className = 'nav-link';
+        link.innerText = p.title;
+        link.onclick = () => navigateTo('dynamic', p.id);
+        container.appendChild(link);
+      });
+    }
+
+    /* LIGHTBOX & MODALS */
+    function openLightbox(imgUrl, caption) {
+      safeSetSrc('lightboxTargetImg', imgUrl);
+      safeSetText('lightboxCaption', caption);
+      const modal = document.getElementById('lightboxModal');
+      if (modal) modal.classList.add('active');
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal) modal.classList.remove('active');
+    }
+
+    /* PPDB SUBMISSION */
+    function submitPPDB(event) {
+      event.preventDefault();
+      const data = getStoredData();
+
+      if (data.settings.ppdbStatus === 'closed') {
+        alert('Mohon maaf, pendaftaran murid baru saat ini sedang DITUTUP.');
+        return;
+      }
+
+      const nama = document.getElementById('ppdbNamaAnak').value;
+      const ttl = document.getElementById('ppdbTTL').value;
+      const jk = document.getElementById('ppdbJK').value;
+      const ortu = document.getElementById('ppdbNamaOrtu').value;
+      const wa = document.getElementById('ppdbWaOrtu').value;
+
+      const submission = {
+        id: Date.now(),
+        nama, ttl, jk, ortu, wa,
+        date: new Date().toLocaleDateString('id-ID')
+      };
+
+      data.ppdbSubmissions.push(submission);
+      saveStoredData(data);
+
+      const msg = `Halo Admin PAUD, Saya mendaftarkan murid baru:\n\n` +
+                  `*Nama Anak:* ${nama}\n` +
+                  `*TTL:* ${ttl}\n` +
+                  `*Jenis Kelamin:* ${jk}\n` +
+                  `*Nama Ortu:* ${ortu}\n` +
+                  `*No WA:* ${wa}`;
+      
+      window.open(`https://wa.me/${data.settings.waNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+      alert('Pendaftaran berhasil disimpan!');
+      const form = document.getElementById('ppdbForm');
+      if (form) form.reset();
+    }
+
+    /* ADMIN CMS DASHBOARD */
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const passInput = document.getElementById('adminPasswordInput');
+      const pass = passInput ? passInput.value : '';
+      const data = getStoredData();
+      if (pass === data.settings.adminPass) {
+        closeModal('loginModal');
+        const modal = document.getElementById('adminDashboardModal');
+        if (modal) modal.classList.add('active');
+        populateAdminFields();
+      } else {
+        alert('Password Admin Salah!');
+      }
+    }
+
+    function adminLogout() {
+      closeModal('adminDashboardModal');
+    }
+
+    function switchAdminTab(tabId, btnEl) {
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const targetTab = document.getElementById(tabId);
+      if (targetTab) targetTab.classList.add('active');
+    }
+
+    function populateAdminFields() {
+      const data = getStoredData();
+      const s = data.settings || {};
+
+      safeSetValue('cmsSiteName', s.siteName);
+      safeSetValue('cmsBadgeText', s.badgeText);
+      safeSetValue('cmsBadgeIcon', s.badgeIcon);
+      safeSetValue('cmsGoogleFormUrl', s.googleFormUrl);
+      safeSetValue('cmsRunningText', s.runningText);
+      safeSetValue('cmsSiteLogo', s.logoUrl);
+      safeSetValue('cmsHeroBanner', s.heroBannerUrl);
+      safeSetValue('cmsPrincipalName', s.principalName);
+      safeSetValue('cmsPrincipalSpeech', s.principalSpeech);
+      safeSetValue('cmsWaNumber', s.waNumber);
+      
+      safeSetValue('cmsContactEmail', s.contactEmail);
+      safeSetValue('cmsContactPhone', s.contactPhone);
+      safeSetValue('cmsContactAddress', s.contactAddress);
+      safeSetValue('cmsOperatingHours', s.operatingHours);
+
+      safeSetValue('cmsAdminPass', s.adminPass);
+
+      // Populate Settings PPDB
+      safeSetValue('cmsPpdbStatus', s.ppdbStatus || 'open');
+      safeSetValue('cmsPpdbNotice', s.ppdbNotice);
+      safeSetValue('cmsPpdbSteps', s.ppdbSteps);
+      safeSetValue('cmsPpdbSyarat', s.ppdbSyarat);
+      safeSetValue('cmsPpdbBrosurUrl', s.ppdbBrosurUrl);
+
+      populateNewsTable(data.news || []);
+      populateGalleryTable(data.gallery || []);
+      populateTeachersTable(data.teachers || []);
+      populateAlumniTable(data.alumni || []);
+      populateFAQTable(data.faqs || []);
+      populatePagesTable(data.pages || []);
+      populatePPDBTable(data.ppdbSubmissions || []);
+    }
+
+    function saveGeneralSettings(e) {
+      e.preventDefault();
+      const data = getStoredData();
+      data.settings.siteName = document.getElementById('cmsSiteName').value;
+      data.settings.badgeText = document.getElementById('cmsBadgeText').value;
+      data.settings.badgeIcon = document.getElementById('cmsBadgeIcon').value;
+      data.settings.runningText = document.getElementById('cmsRunningText').value;
+      data.settings.logoUrl = document.getElementById('cmsSiteLogo').value;
+      data.settings.heroBannerUrl = document.getElementById('cmsHeroBanner').value;
+      data.settings.principalName = document.getElementById('cmsPrincipalName').value;
+      data.settings.principalSpeech = document.getElementById('cmsPrincipalSpeech').value;
+      data.settings.waNumber = document.getElementById('cmsWaNumber').value;
+      
+      data.settings.contactEmail = document.getElementById('cmsContactEmail').value;
+      data.settings.contactPhone = document.getElementById('cmsContactPhone').value;
+      data.settings.contactAddress = document.getElementById('cmsContactAddress').value;
+      data.settings.operatingHours = document.getElementById('cmsOperatingHours').value;
+
+      data.settings.adminPass = document.getElementById('cmsAdminPass').value;
+
+      saveStoredData(data);
+      alert('Pengaturan Umum Berhasil Disimpan!');
+    }
+
+    function savePPDBSettings(e) {
+      e.preventDefault();
+      const data = getStoredData();
+      data.settings.ppdbStatus = document.getElementById('cmsPpdbStatus').value;
+      data.settings.ppdbNotice = document.getElementById('cmsPpdbNotice').value;
+      data.settings.ppdbSteps = document.getElementById('cmsPpdbSteps').value;
+      data.settings.ppdbSyarat = document.getElementById('cmsPpdbSyarat').value;
+      data.settings.ppdbBrosurUrl = document.getElementById('cmsPpdbBrosurUrl').value;
+      data.settings.googleFormUrl = document.getElementById('cmsGoogleFormUrl').value;
+
+      saveStoredData(data);
+      alert('Pengaturan PPDB Berhasil Disimpan!');
+    }
+
+    // CMS News
+    function populateNewsTable(news) {
+      const tbody = document.getElementById('cmsNewsTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      news.forEach(n => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${n.title}</td>
+            <td>${n.date}</td>
+            <td><button class="btn btn-orange" style="padding: 2px 8px; font-size: 0.75rem;" onclick="deleteNews(${n.id})">Hapus</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    function saveNewsItem(e) {
+      e.preventDefault();
+      const data = getStoredData();
+      data.news.unshift({
+        id: Date.now(),
+        title: document.getElementById('newsTitleInput').value,
+        image: document.getElementById('newsImgInput').value,
+        content: document.getElementById('newsContentInput').value,
+        date: new Date().toLocaleDateString('id-ID')
+      });
+      saveStoredData(data);
+      populateNewsTable(data.news);
+      alert('Berita Berhasil Ditambahkan!');
+      e.target.reset();
+    }
+
+    function deleteNews(id) {
+      const data = getStoredData();
+      data.news = data.news.filter(n => n.id !== id);
+      saveStoredData(data);
+      populateNewsTable(data.news);
+    }
+
+    // CMS Gallery
+    function populateGalleryTable(gallery) {
+      const tbody = document.getElementById('cmsGalleryTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      gallery.forEach(g => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${g.title}</td>
+            <td>${g.category}</td>
+            <td><button class="btn btn-orange" style="padding: 2px 8px; font-size: 0.75rem;" onclick="deleteGallery(${g.id})">Hapus</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    function saveGalleryItem(e) {
+      e.preventDefault();
+      const data = getStoredData();
+      data.gallery.unshift({
+        id: Date.now(),
+        title: document.getElementById('galTitleInput').value,
+        image: document.getElementById('galImgInput').value,
+        category: document.getElementById('galCatInput').value
+      });
+      saveStoredData(data);
+      populateGalleryTable(data.gallery);
+      alert('Foto Galeri Ditambahkan!');
+      e.target.reset();
+    }
+
+    function deleteGallery(id) {
+      const data = getStoredData();
+      data.gallery = data.gallery.filter(g => g.id !== id);
+      saveStoredData(data);
+      populateGalleryTable(data.gallery);
+    }
+
+    // CMS Teachers
+    function populateTeachersTable(teachers) {
+      const tbody = document.getElementById('cmsTeachersTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      teachers.forEach(t => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${t.name}</td>
+            <td>${t.role}</td>
+            <td><button class="btn btn-orange" style="padding: 2px 8px; font-size: 0.75rem;" onclick="deleteTeacher(${t.id})">Hapus</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    function saveTeacherItem(e) {
+      e.preventDefault();
+      const data = getStoredData();
+      data.teachers.push({
+        id: Date.now(),
+        name: document.getElementById('teachNameInput').value,
+        role: document.getElementById('teachRoleInput').value,
+        image: document.getElementById('teachImgInput').value
+      });
+      saveStoredData(data);
+      populateTeachersTable(data.teachers);
+      alert('Guru Berhasil Ditambahkan!');
+      e.target.reset();
+    }
+
+    function deleteTeacher(id) {
+      const data = getStoredData();
+      data.teachers = data.teachers.filter(t => t.id !== id);
+      saveStoredData(data);
+      populateTeachersTable(data.teachers);
+    }
+
+    // CMS Alumni Management
+    function populateAlumniTable(alumni) {
+      const tbody = document.getElementById('cmsAlumniTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      (alumni || []).forEach(a => {
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${a.name}</strong></td>
+            <td>${a.graduationYear}</td>
+            <td>${a.currentSchool}</td>
+            <td><button class="btn btn-orange" style="padding: 2px 8px; font-size: 0.75rem;" onclick="deleteAlumni(${a.id})">Hapus</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    function saveAlumniItem(e) {
+      e.preventDefault();
+      const data = getStoredData();
+      if (!data.alumni) data.alumni = [];
+      data.alumni.unshift({
+        id: Date.now(),
+        name: document.getElementById('alumniNameInput').value,
+        graduationYear: document.getElementById('alumniYearInput').value,
+        currentSchool: document.getElementById('alumniSchoolInput').value,
+        photo: document.getElementById('alumniPhotoInput').value,
+        quote: document.getElementById('alumniQuoteInput').value
+      });
+      saveStoredData(data);
+      populateAlumniTable(data.alumni);
+      alert('Data Alumni Berhasil Ditambahkan!');
+      e.target.reset();
+    }
+
+    function deleteAlumni(id) {
+      const data = getStoredData();
+      data.alumni = data.alumni.filter(a => a.id !== id);
+      saveStoredData(data);
+      populateAlumniTable(data.alumni);
+    }
+
+    // CMS FAQ Management
+    function populateFAQTable(faqs) {
+      const tbody = document.getElementById('cmsFAQTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      (faqs || []).forEach((faq, index) => {
+        tbody.innerHTML += `
+          <tr>
+            <td><strong>${faq.q}</strong></td>
+            <td>${faq.a}</td>
+            <td><button class="btn btn-orange" style="padding: 2px 8px; font-size: 0.75rem;" onclick="deleteFAQ(${index})">Hapus</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    function saveFAQItem(e) {
+      e.preventDefault();
+      const data = getStoredData();
+      if (!data.faqs) data.faqs = [];
+      data.faqs.push({
+        q: document.getElementById('faqQuestionInput').value,
+        a: document.getElementById('faqAnswerInput').value
+      });
+      saveStoredData(data);
+      populateFAQTable(data.faqs);
+      alert('Tanya Jawab (FAQ) Berhasil Ditambahkan!');
+      e.target.reset();
+    }
+
+    function deleteFAQ(index) {
+      const data = getStoredData();
+      if (data.faqs && data.faqs[index]) {
+        data.faqs.splice(index, 1);
+        saveStoredData(data);
+        populateFAQTable(data.faqs);
+      }
+    }
+
+    // CMS Pages
+    function populatePagesTable(pages) {
+      const tbody = document.getElementById('cmsPagesTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      pages.forEach(p => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${p.title}</td>
+            <td><button class="btn btn-orange" style="padding: 2px 8px; font-size: 0.75rem;" onclick="deletePage('${p.id}')">Hapus</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    function saveDynamicPage(e) {
+      e.preventDefault();
+      const data = getStoredData();
+      const pageId = Date.now().toString();
+      data.pages.push({
+        id: pageId,
+        title: document.getElementById('pageTitleInput').value,
+        content: document.getElementById('pageContentInput').value
+      });
+      saveStoredData(data);
+      populatePagesTable(data.pages);
+      alert('Halaman Baru Berhasil Dibuat!');
+      e.target.reset();
+    }
+
+    function deletePage(id) {
+      const data = getStoredData();
+      data.pages = data.pages.filter(p => p.id !== id);
+      saveStoredData(data);
+      populatePagesTable(data.pages);
+    }
+
+    // PPDB Submissions
+    function populatePPDBTable(list) {
+      const tbody = document.getElementById('cmsPPDBTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+      list.forEach(item => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${item.nama}</td>
+            <td>${item.ttl}</td>
+            <td>${item.jk}</td>
+            <td>${item.ortu}</td>
+            <td>${item.wa}</td>
+            <td>${item.date}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function clearPPDBData() {
+      if (confirm('Yakin ingin menghapus seluruh data PPDB?')) {
+        const data = getStoredData();
+        data.ppdbSubmissions = [];
+        saveStoredData(data);
+        populatePPDBTable([]);
+      }
+    }
+
+    // Backup & Restore
+    function exportDataJSON() {
+      const data = getStoredData();
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(data, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", "backup_paud_cms_" + Date.now() + ".json");
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    function importDataJSON() {
+      const fileInput = document.getElementById('jsonFileInput');
+      if (!fileInput || fileInput.files.length === 0) {
+        alert('Pilih file JSON terlebih dahulu!');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          localStorage.setItem('paud_cms_data', JSON.stringify(imported));
+          renderWebsiteData();
+          alert('Data website berhasil di-restore!');
+          location.reload();
+        } catch(err) {
+          alert('File JSON tidak valid!');
+        }
+      };
+      reader.readAsText(fileInput.files[0]);
+    }
+
+    /* INSIALISASI DOM SIAP */
+    document.addEventListener('DOMContentLoaded', () => {
+      const adminBtn = document.getElementById('openAdminLoginBtn');
+      if (adminBtn) {
+        adminBtn.onclick = () => {
+          const modal = document.getElementById('loginModal');
+          if (modal) modal.classList.add('active');
+        };
+      }
+
+      const themeBtn = document.getElementById('themeToggleBtn');
+      if (themeBtn) {
+        themeBtn.onclick = () => {
+          const currentTheme = document.body.getAttribute('data-theme');
+          if (currentTheme === 'dark') {
+            document.body.removeAttribute('data-theme');
+            safeSetText('themeText', 'Dark');
+            themeBtn.querySelector('i').className = 'fas fa-moon';
+          } else {
+            document.body.setAttribute('data-theme', 'dark');
+            safeSetText('themeText', 'Light');
+            themeBtn.querySelector('i').className = 'fas fa-sun';
+          }
+        };
+      }
+
+      function updateClock() {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const mins = String(now.getMinutes()).padStart(2, '0');
+        const clockEl = document.getElementById('digitalClock');
+        if (clockEl) clockEl.innerHTML = `<i class="far fa-clock"></i> ${hours}:${mins}`;
+      }
+      setInterval(updateClock, 1000);
+      updateClock();
+
+      window.onscroll = () => {
+        const btt = document.getElementById('backToTopBtn');
+        if (btt) {
+          if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+            btt.classList.add('show');
+          } else {
+            btt.classList.remove('show');
+          }
+        }
+      };
+
+      renderWebsiteData();
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
